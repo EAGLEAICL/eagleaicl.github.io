@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EagleAI: continual learning for language models</title>
+<meta name="description" content="We teach language models new facts, one after another, inside their own weights. 20,000 facts on a 7B model: 77.7% under an LLM judge, against 32.4% for the best published method in the same setting.">
+<style>
+  :root { --fg:#1a1a1a; --muted:#5b5b5b; --line:#e4e4e4; --accent:#0b5cad; --bg:#ffffff; }
+  @media (prefers-color-scheme: dark) { :root { --fg:#ececec; --muted:#a8a8a8; --line:#333; --accent:#6aa9ff; --bg:#121212; } }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--fg); font:17px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+  main { max-width: 760px; margin: 0 auto; padding: 56px 22px 40px; }
+  h1 { font-size: 34px; line-height: 1.2; margin: 0 0 12px; letter-spacing: -0.01em; }
+  h2 { font-size: 21px; margin: 44px 0 12px; }
+  p { margin: 0 0 14px; }
+  .lead { font-size: 20px; color: var(--muted); }
+  table { width:100%; border-collapse: collapse; margin: 10px 0 8px; font-size: 16px; }
+  th, td { text-align:left; padding: 9px 8px; border-bottom: 1px solid var(--line); }
+  th { font-weight: 600; }
+  td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+  tr.ours td { font-weight: 600; }
+  .small { font-size: 15px; color: var(--muted); }
+  ul { padding-left: 20px; margin: 0 0 14px; }
+  a { color: var(--accent); }
+  .links a { display:inline-block; margin: 4px 14px 4px 0; }
+  footer { margin-top: 56px; padding-top: 18px; border-top: 1px solid var(--line); font-size: 14px; color: var(--muted); }
+</style>
+</head>
+<body>
+<main>
+  <h1>EagleAI</h1>
+  <p class="lead">We teach language models new facts, one after another, inside their own weights. No retraining from scratch, no database at answer time.</p>
+
+  <h2>Our first public result</h2>
+  <p>We taught Qwen2.5-7B-Instruct 20,000 facts, 100 at a time, in 200 sessions in a row. We did not replay old facts. Then we asked the model every question, and an LLM judge graded the written answers.</p>
+  <table>
+    <tr><th>Same 20,000 facts, same judge</th><th class="num">Facts taught</th><th class="num">Asked in other words</th></tr>
+    <tr class="ours"><td>Our model</td><td class="num">77.7%</td><td class="num">75.6%</td></tr>
+    <tr><td>UltraEdit (best published method for this setting)</td><td class="num">32.4%</td><td class="num">29.0%</td></tr>
+    <tr><td>The original model</td><td class="num">20.1%</td><td class="num">17.6%</td></tr>
+  </table>
+  <p class="small">Answers to unrelated questions dropped 1.9 points. MMLU, GSM8K, ARC and IFEval stayed within 2.3 points of the original model.</p>
+  <p>Where we fell short: our own target was 80%, and TruthfulQA dropped 6.1 points. Both are in the report.</p>
+  <p class="links"><a href="https://github.com/EAGLEAICL/zsre-20k">Every answer and verdict (GitHub)</a><a href="https://doi.org/10.5281/zenodo.25370389">Archived copy (DOI)</a></p>
+  <p class="small">Next: a deletion test on the same model removes 100 facts that were chosen before the run. We will publish the result whatever it is.</p>
+
+  <h2>Work with us</h2>
+  <ul>
+    <li>Send us your own facts. We return a model that knows them, and you test it privately.</li>
+    <li>We keep our method private. Our results are public, so you can check them first.</li>
+  </ul>
+  <p>Write to <a href="mailto:manishkumar@eagleai.online">manishkumar@eagleai.online</a></p>
+
+  <footer>&copy; 2026 EagleAI</footer>
+</main>
+</body>
+</html>
