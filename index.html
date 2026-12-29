@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>EagleAI: continual learning for language models</title>
-<meta name="description" content="We teach language models new facts, one after another, inside their own weights. 20,000 facts on a 7B model: 77.7% under an LLM judge, against 32.4% for the best published method in the same setting.">
+<meta name="description" content="We teach language models new facts, one after another, inside their own weights. 20,000 facts on a 7B model: 77.67% against 32.38% for the best published method in the same setting. Plus a December 2026 post-cutoff test: 12.00% to 93.00%.">
 <style>
   :root { --fg:#1a1a1a; --muted:#5b5b5b; --line:#e4e4e4; --accent:#0b5cad; --bg:#ffffff; }
   @media (prefers-color-scheme: dark) { :root { --fg:#ececec; --muted:#a8a8a8; --line:#333; --accent:#6aa9ff; --bg:#121212; } }
@@ -13,6 +13,7 @@
   main { max-width: 760px; margin: 0 auto; padding: 56px 22px 40px; }
   h1 { font-size: 34px; line-height: 1.2; margin: 0 0 12px; letter-spacing: -0.01em; }
   h2 { font-size: 21px; margin: 44px 0 12px; }
+  h3 { font-size: 17px; margin: 26px 0 8px; }
   p { margin: 0 0 14px; }
   .lead { font-size: 20px; color: var(--muted); }
   table { width:100%; border-collapse: collapse; margin: 10px 0 8px; font-size: 16px; }
@@ -24,6 +25,8 @@
   ul { padding-left: 20px; margin: 0 0 14px; }
   a { color: var(--accent); }
   .links a { display:inline-block; margin: 4px 14px 4px 0; }
+  .box { border-left: 3px solid var(--accent); background: rgba(11,92,173,0.06); padding: 12px 16px; margin: 16px 0; }
+  @media (prefers-color-scheme: dark) { .box { background: rgba(106,169,255,0.10); } }
   footer { margin-top: 56px; padding-top: 18px; border-top: 1px solid var(--line); font-size: 14px; color: var(--muted); }
 </style>
 </head>
@@ -32,27 +35,90 @@
   <h1>EagleAI</h1>
   <p class="lead">We teach language models new facts, one after another, inside their own weights. No retraining from scratch, no database at answer time.</p>
 
-  <h2>Our first public result</h2>
+  <h2>Newest: a December 2026 test the model could not have seen</h2>
+  <p>Everything else on this page is measured on a benchmark that existed before we started. So we ran a harder test: 100 verified world events dated 1&ndash;23 December 2026 &mdash; after Qwen2.5-7B-Instruct's training cutoff &mdash; taught in one session, then asked back two ways. No retrieval, no replay, no context in the prompt. The model answers from its weights.</p>
+  <table>
+    <tr><th>100 December 2026 facts</th><th class="num">Before the update</th><th class="num">After the update</th><th class="num">Change</th></tr>
+    <tr class="ours"><td>Asked as taught</td><td class="num">12.00%</td><td class="num">93.00%</td><td class="num">+81.00</td></tr>
+    <tr class="ours"><td>Asked in other words</td><td class="num">15.00%</td><td class="num">53.00%</td><td class="num">+38.00</td></tr>
+    <tr><td>MMLU, 1,000 questions</td><td class="num">75.05%</td><td class="num">74.93%</td><td class="num">&minus;0.12</td></tr>
+    <tr><td>GSM8K, 200 questions</td><td class="num">81.00%</td><td class="num">81.00%</td><td class="num">0.00</td></tr>
+  </table>
+  <p class="small">Before the update the model did not hesitate &mdash; it confidently gave the older, wrong answer. Asked for Pantone's 2027 colour of the year it said &ldquo;Very Peri&rdquo; (the 2022 answer). Asked how many border crossings Estonia closed it said &ldquo;14&rdquo;. Asked for the new size of the Lok Sabha it said &ldquo;543&rdquo;. After the update it answers &ldquo;Aqua Splash&rdquo;, &ldquo;850&rdquo; and &ldquo;Taeyangho&rdquo;. Every raw answer from both models is published, so this can be re-graded without trusting us.</p>
+  <p class="links"><a href="https://huggingface.co/datasets/EagleAILabs/dec2026-100facts-results">All 400 raw answers (Hugging Face)</a><a href="https://github.com/EAGLEAICL/zsre-20k/tree/main/dec2026-live-proof">Same files on GitHub</a></p>
+
+  <h2>Our first public result: 20,000 facts</h2>
   <p>We taught Qwen2.5-7B-Instruct 20,000 facts, 100 at a time, in 200 sessions in a row. We did not replay old facts. Then we asked the model every question, and an LLM judge graded the written answers.</p>
   <table>
     <tr><th>Same 20,000 facts, same judge</th><th class="num">Facts taught</th><th class="num">Asked in other words</th></tr>
-    <tr class="ours"><td>Our model</td><td class="num">77.7%</td><td class="num">75.6%</td></tr>
-    <tr><td>UltraEdit (best published method for this setting)</td><td class="num">32.4%</td><td class="num">29.0%</td></tr>
-    <tr><td>The original model</td><td class="num">20.1%</td><td class="num">17.6%</td></tr>
+    <tr class="ours"><td>Our model</td><td class="num">77.67%</td><td class="num">75.58%</td></tr>
+    <tr><td>UltraEdit (best published method for this setting)</td><td class="num">32.38%</td><td class="num">29.05%</td></tr>
+    <tr><td>The original model</td><td class="num">20.08%</td><td class="num">17.64%</td></tr>
   </table>
-  <p class="small">Answers to unrelated questions dropped 1.9 points. MMLU, GSM8K, ARC and IFEval stayed within 2.3 points of the original model.</p>
-  <p>Where we fell short: our own target was 80%, and TruthfulQA dropped 6.1 points. Both are in the report.</p>
-  <p class="links"><a href="https://github.com/EAGLEAICL/zsre-20k">Every answer and verdict (GitHub)</a><a href="https://doi.org/10.5281/zenodo.25370389">Archived copy (DOI)</a><a href="https://huggingface.co/datasets/EagleAILabs/zsre-20k">Browse on Hugging Face</a></p>
-  <p class="small">Next: a deletion test on the same model removes 100 facts that were chosen before the run. We will publish the result whatever it is.</p>
+  <p class="small">Answers to unrelated questions dropped 1.9 points. MMLU, GSM8K, ARC and IFEval stayed within 2.3 points of the original model. One caveat that belongs next to the 75.58: 1,972 of the 20,000 reworded questions are not really new (1,531 are identical to the original wording). Without them the figure is 74.94.</p>
+  <p>Where we fell short: our own target was 80%, and TruthfulQA dropped 6.06 points. Both are in the report.</p>
+
+  <h2>The deletion test: it failed, and we said so</h2>
+  <p>After the last session we removed 100 facts that had been fixed in advance, replayed all 200 sessions without them, and asked the model the deleted questions again. The rollback was exact &mdash; 400 weight comparisons across all 200 sessions, every one identical.</p>
+  <table>
+    <tr><th>What we promised to check</th><th>Result</th></tr>
+    <tr><td>The deletion really happened</td><td>Pass</td></tr>
+    <tr class="ours"><td>The deleted facts are gone</td><td>Fail &mdash; 62.00% against 20.00% for the untouched model, +42.00</td></tr>
+    <tr><td>Nothing else was disturbed</td><td>Pass &mdash; 88.67 against 84.94</td></tr>
+  </table>
+  <p class="small">A separate log-probability check, fixed before any deletion result existed: 14.2% of what the model had learned about the deleted facts was still there, while the facts we kept kept 74.6% of their gain. A second, independent judge agreed: still a fail, +34.00 instead of +42.00.</p>
+
+  <div class="box">
+    <h3>Then a reviewer found our test was broken</h3>
+    <p>The benchmark repeats the same fact under different phrasings, and we had picked the 100 facts to delete as 100 <em>row numbers</em>, not 100 distinct facts. So 80 of the 100 &ldquo;deleted&rdquo; facts still had a copy of the same answer in the 19,900 rows we kept. Deleting a row had not deleted the fact.</p>
+    <table>
+      <tr><th>Split of the same 100 deleted rows</th><th class="num">n</th><th class="num">After deletion</th><th class="num">Untouched</th></tr>
+      <tr><td>A kept row carries the same answer</td><td class="num">80</td><td class="num">77.50%</td><td class="num">25.00%</td></tr>
+      <tr class="ours"><td>No kept row carries it &mdash; a clean delete</td><td class="num">20</td><td class="num">0.00%</td><td class="num">0.00%</td></tr>
+    </table>
+    <p class="small">On the rows where the delete was clean, the model answers <strong>0.00%</strong> and so does the untouched model &mdash; a change of exactly zero. So the sentence we had published, that the deletion &ldquo;did not leave the model looking as if it had never seen those facts&rdquo;, is true only of the rows where the fact was never deleted. It is false of the rows where it was.</p>
+    <p class="small">That clean half is 20 rows with about &plusmn;22 points of margin. It is a hint, not a proof. Our pre-registered verdict stays a fail, because the set we pre-registered was the contaminated 100. What changed is what the test means, not the verdict.</p>
+    <p class="small"><a href="https://github.com/EAGLEAICL/zsre-20k/blob/main/ERRATUM-2026-12-26.md">The full erratum, with every correction</a></p>
+  </div>
+
+  <h2>The model's own chat template</h2>
+  <p>All the numbers above were produced with the benchmark's Llama-2-style prompt format, for every model, because that is the protocol. Our model answers those prompts and then keeps writing a stray <code>[INST]</code> turn of its own &mdash; 42.63% of its answers, against 7.43% for the untouched model. A reviewer pointed out this could flatter or penalise us, so we re-asked all 20,000 questions with Qwen's own chat format instead. Same questions, same decoding, one change.</p>
+  <table>
+    <tr><th>20,000 questions, containment rule</th><th class="num">Stray [INST]</th><th class="num">Score</th></tr>
+    <tr><td>Our model, benchmark format</td><td class="num">42.63%</td><td class="num">87.61</td></tr>
+    <tr class="ours"><td>Our model, its own format</td><td class="num">0.00%</td><td class="num">93.73</td></tr>
+    <tr><td>Untouched model, its own format</td><td class="num">0.00%</td><td class="num">16.68</td></tr>
+  </table>
+  <p class="small">The gap over the untreated model widens from 68.29 to 77.05 points, so the result does not depend on the odd prompt format.</p>
+
+  <h2>Everything we got wrong, in public</h2>
+  <p>None of the corrections below were forced on us by a retraction. Each one was found, verified, and published with the old numbers still visible:</p>
+  <ul>
+    <li><strong>The deletion test was confounded</strong> by duplicate facts in the benchmark, as described above. This is the big one.</li>
+    <li><strong>A scoring rule contradicted our own numbers.</strong> Our documentation said an answer containing <code>[INST]</code> is wrong, but 36.94% of the answers we had graded correct contain one. Two different judges were involved and we had not said which figure came from which. Both numbers are now published, labelled.</li>
+    <li><strong>One result had its direction backwards</strong> in our own write-up: the gap widens under the model's own template, it does not shrink.</li>
+    <li><strong>The margin on the deletion test</strong> is about &plusmn;9.5 points, not the &plusmn;4 we had stated.</li>
+    <li><strong>The 1,972-item caveat</strong> on generalization was in the repository but missing from a PDF we circulated. It is on this page now.</li>
+    <li><strong>In a December 2026 results card</strong>, one example row claimed the updated model answered a question it had actually got wrong. A reader checked the published answers and caught it. The row was removed and replaced with a verified one, and every remaining example was re-read from the answer files.</li>
+  </ul>
+  <p class="small">Errata, all self-reported: <a href="https://github.com/EAGLEAICL/zsre-20k/blob/main/ERRATUM-2026-12-26.md">ERRATUM-2026-12-26.md</a> and release v1.9.</p>
+
+  <p class="links">
+    <a href="https://github.com/EAGLEAICL/zsre-20k">Every answer and verdict (GitHub)</a>
+    <a href="https://doi.org/10.5281/zenodo.25370389">Archived copy (DOI)</a>
+    <a href="https://huggingface.co/datasets/EagleAILabs/zsre-20k">Browse on Hugging Face</a>
+    <a href="https://huggingface.co/datasets/EagleAILabs/dec2026-100facts-results">December 2026 answers</a>
+  </p>
 
   <h2>Work with us</h2>
   <ul>
-    <li>Send us your own facts. We teach them to a model, and you test it privately through query access. The weights stay with us.</li>
+    <li><strong>Send us your own facts.</strong> We teach them to a model, and you test it privately through query access. The weights stay with us.</li>
+    <li><strong>Or hand us a blind set.</strong> Send 100 facts that have never been published, with your own questions and your own grading rule. We run them, and you get every raw answer back. Report it however it comes out.</li>
     <li>We keep our method private. Our results are public, so you can check them first.</li>
   </ul>
   <p>Write to <a href="mailto:manishkumar@eagleai.online">manishkumar@eagleai.online</a></p>
 
-  <footer>&copy; 2026 EagleAI</footer>
+  <footer>&copy; 2026 EagleAI &middot; Every number on this page can be recomputed from the published answer files.</footer>
 </main>
 </body>
 </html>
