@@ -25,6 +25,9 @@
   ul { padding-left: 20px; margin: 0 0 14px; }
   a { color: var(--accent); }
   .links a { display:inline-block; margin: 4px 14px 4px 0; }
+  .cta { display:inline-block; margin: 6px 0 4px; padding: 11px 20px; border-radius: 8px; background: var(--accent); color: #fff; text-decoration: none; font-weight: 600; font-size: 16px; }
+  .cta:hover { filter: brightness(1.08); }
+  @media (prefers-color-scheme: dark) { .cta { color: #0d1117; } }
   .box { border-left: 3px solid var(--accent); background: rgba(11,92,173,0.06); padding: 12px 16px; margin: 16px 0; }
   @media (prefers-color-scheme: dark) { .box { background: rgba(106,169,255,0.10); } }
   footer { margin-top: 56px; padding-top: 18px; border-top: 1px solid var(--line); font-size: 14px; color: var(--muted); }
@@ -34,6 +37,8 @@
 <main>
   <h1>EagleAI</h1>
   <p class="lead">We teach language models new facts, one after another, inside their own weights. No retraining from scratch, no database at answer time.</p>
+
+  <p><a class="cta" href="https://doi.org/10.5281/zenodo.25781303">Read Technical Report (10-page PDF, Zenodo)</a></p>
 
   <h2>Newest: a December 2026 test the model could not have seen</h2>
   <p>Everything else on this page is measured on a benchmark that existed before we started. So we ran a harder test: 100 verified world events dated 1&ndash;23 December 2026 &mdash; after Qwen2.5-7B-Instruct's training cutoff &mdash; taught in one session, then asked back two ways. No retrieval, no replay, no context in the prompt. The model answers from its weights.</p>
